@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imóvel Vivo — Base de Imóveis Compartilhada</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="/logo.svg" alt="Imóvel Vivo" />
+        Imóvel Vivo
+      </div>
+
+      <div class="persp" >
+        <button class="persp-btn active" data-persp="rede" title="Visão de operador da rede">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
+          Rede
+        </button>
+        <button class="persp-btn" data-persp="imobiliaria" title="Experiência da imobiliária cliente">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/></svg>
+          Imobiliária
+        </button>
+        <button class="persp-btn" data-persp="corretor" title="Acesso restrito do corretor parceiro">
+          <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          Corretor
+        </button>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" data-target="sec-imob">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+          Imobiliárias
+        </a>
+        <a class="nav-item" data-target="sec-cruzar">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          Cruzar bases
+        </a>
+        <a class="nav-item" data-target="sec-result">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Resultado
+        </a>
+        <a class="nav-item" data-target="sec-alertas">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          Alertas
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="theme-toggle" class="theme-toggle" title="Alternar tema">
+          <span id="theme-icon"></span><span id="theme-label">Tema claro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <div class="wrap inner">
+          <div>
+            <h1>Base de Imóveis Compartilhada</h1>
+            <p class="sub">Identidade única por imóvel + status em tempo real, sem expor dados sensíveis</p>
+          </div>
+          <span id="ia-badge" class="hero-badge">verificando…</span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div id="view-rede">
+        <!-- PASSO 1 -->
+        <section class="step" id="sec-imob">
+          <h2><span class="num">1</span> As bases das imobiliárias</h2>
+
+          <div class="modo-fonte">
+            <button class="modo-btn active" data-modo="exemplo">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              Dados de exemplo
+            </button>
+            <button class="modo-btn" data-modo="importar">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+              Importar XML (Grupo Zap)
+            </button>
+            <button class="modo-btn" data-modo="automatico">
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              Automático (URLs)
+            </button>
+          </div>
+
+          <div id="painel-auto" class="painel-auto" hidden>
+            <div class="auto-head">
+              <span id="auto-status" class="auto-status">Buscando feeds…</span>
+              <div class="auto-btns">
+                <button id="btn-atualizar" class="btn-sec">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  Atualizar agora (com IA)
+                </button>
+                <button id="btn-simular" class="btn-sec" title="Remove um anúncio compartilhado de um feed para demonstrar a detecção de venda">
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                  Simular venda (demo)
+                </button>
+                <button id="btn-resetar" class="btn-sec" hidden>
+                  <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  Resetar
+                </button>
+              </div>
+            </div>
+            <div id="auto-fontes" class="auto-fontes"></div>
+
+            <details class="conectar">
+              <summary>
+                <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Conectar um CRM (adicionar feed por URL)
+              </summary>
+              <div class="conectar-form">
+                <input id="feed-nome" class="busca" placeholder="Nome da imobiliária (ex.: Delta Imóveis)" autocomplete="off" />
+                <input id="feed-url" class="busca" placeholder="URL do feed XML (VRSync)" autocomplete="off" />
+                <div class="conectar-acoes">
+                  <button id="btn-validar-feed" class="btn-sec">
+                    <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    Validar URL
+                  </button>
+                  <span class="hint" style="margin:0">Para testar: <code>http://localhost:3000/exemplos/delta-imoveis.xml</code></span>
+                </div>
+                <div id="feed-preview" class="feed-preview"></div>
+              </div>
+            </details>
+          </div>
+
+          <div id="painel-import" class="painel-import" hidden>
+            <label class="file-drop">
+              <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/></svg>
+              <span><b>Selecione os feeds XML</b> (formato VRSync). Pode escolher vários — cada arquivo é tratado como uma imobiliária (o nome vem do arquivo).</span>
+              <input type="file" id="file-xml" accept=".xml,text/xml,application/xml" multiple hidden />
+            </label>
+            <div id="diag-import" class="diag"></div>
+          </div>
+
+          <div class="step-head" style="margin-top:8px">
+            <p class="hint" id="hint-modo" style="margin:0">Mostrando o <b>cadastro completo</b> — tudo isto fica na imobiliária. Ligue o botão ao lado para ver que só a impressão digital (hash) + status saem de casa.</p>
+            <label class="switch">
+              <input type="checkbox" id="toggle-fp" />
+              <span>Ver o que é <b>compartilhado</b> (sinal mínimo)</span>
+            </label>
+          </div>
+          <div id="colunas" class="colunas" style="margin-top:14px"><p class="loading">Carregando…</p></div>
+        </section>
+
+        <!-- PASSO 2 -->
+        <section class="step center" id="sec-cruzar">
+          <h2 style="justify-content:center"><span class="num">2</span> Cruzar as bases com IA</h2>
+          <p class="hint">A rede recebe só os sinais mínimos, agrupa o mesmo imóvel físico num <b>ID único</b> e detecta conflitos de status.</p>
+          <button id="btn-cruzar" class="cta">
+            <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            Cruzar bases &amp; detectar conflitos
+          </button>
+          <p id="status-cruzar" class="status-cruzar"></p>
+        </section>
+
+        <!-- PASSO 3 -->
+        <section class="step" id="sec-result" hidden>
+          <h2><span class="num">3</span> Resultado: identidade unificada &amp; alertas</h2>
+          <div id="resumo" class="resumo"></div>
+
+          <div class="view-switch">
+            <button class="view-btn active" data-view="lista">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+              Lista
+            </button>
+            <button class="view-btn" data-view="mapa">
+              <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>
+              Mapa
+            </button>
+          </div>
+
+          <div id="clusters" class="clusters"></div>
+          <div id="mapa-wrap" hidden>
+            <div id="mapa"></div>
+            <div class="mapa-legenda">
+              <span><i style="background:#FF793E"></i> conflito</span>
+              <span><i style="background:#9664FA"></i> em comum (2+ imobiliárias)</span>
+              <span><i style="background:#28E4A8"></i> único</span>
+            </div>
+          </div>
+
+          <details id="bloco-decisoes" class="decisoes">
+            <summary>
+              <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Decisões do agente de IA nos casos ambíguos
+            </summary>
+            <div id="decisoes"></div>
+          </details>
+        </section>
+
+        <!-- PASSO 4 — ALERTAS -->
+        <section class="step" id="sec-alertas" hidden>
+          <h2><span class="num">4</span> Alertas &amp; ações do agente</h2>
+          <p class="hint">Conflitos de status e <b>prováveis vendas</b> (detectadas quando um imóvel some do feed de uma imobiliária mas continua anunciado em outra). Para cada caso, a mensagem que o agente enviaria por WhatsApp para confirmar.</p>
+          <div id="alertas-cont" class="alertas-cont"></div>
+        </section>
+        </div><!-- /view-rede -->
+
+        <!-- PAINEL DO CORRETOR (acesso restrito) -->
+        <div id="view-corretor" hidden>
+          <div class="console-head">
+            <div>
+              <div class="kicker-imob">Painel do corretor (parceiro)</div>
+              <h2 id="cor-titulo" style="margin:0">Disponibilidade na rede</h2>
+            </div>
+          </div>
+          <div class="cor-aviso">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Acesso restrito: você consulta a disponibilidade de imóveis pontualmente e acompanha os seus. A <b>carteira e os exclusivos</b> das imobiliárias não são acessíveis aqui — nem de quem é cada imóvel.</span>
+          </div>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Consultar disponibilidade (antes de marcar a visita) <span id="cor-restantes" class="cor-restantes"></span></h3>
+            <div class="busca-linha">
+              <input id="cor-busca" class="busca" placeholder="Buscar imóvel por endereço…" autocomplete="off" />
+              <button id="cor-buscar" class="btn-sec">
+                <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                Consultar
+              </button>
+            </div>
+            <div id="cor-busca-res" class="busca-res"></div>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg> Imóveis que você acompanha</h3>
+            <div id="cor-watch" class="carteira"></div>
+          </section>
+        </div>
+
+        <!-- PAINEL DA IMOBILIÁRIA (perspectiva cliente) -->
+        <div id="view-imobiliaria" hidden>
+          <div class="console-head">
+            <div>
+              <div class="kicker-imob">Painel da imobiliária</div>
+              <h2 id="imob-nome" style="margin:0">—</h2>
+            </div>
+            <div class="console-head-right">
+              <label class="sel-wrap">Ver como
+                <select id="sel-imob"></select>
+              </label>
+              <span id="imob-rep" class="rep-grande"></span>
+            </div>
+          </div>
+
+          <div id="imob-kpis" class="kpis"></div>
+
+          <section class="painel-sec" id="imob-acoes-sec" hidden>
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg> Ações pendentes para você</h3>
+            <div id="imob-acoes"></div>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Consultar disponibilidade</h3>
+            <input id="imob-busca" class="busca" placeholder="Buscar imóvel por endereço…" autocomplete="off" />
+            <div id="imob-busca-res" class="busca-res"></div>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Minha carteira</h3>
+            <div id="imob-carteira" class="carteira"></div>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg> Valor gerado pela rede</h3>
+            <div id="imob-valor" class="valor-cards"></div>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg> Acesso dos corretores parceiros</h3>
+            <div class="limite-ctrl">
+              <label>Limite de consultas por corretor (anti-varredura): <input type="number" id="lim-consultas" min="1" max="999" /></label>
+              <button id="btn-salvar-limite" class="btn-sec">Salvar</button>
+              <span id="lim-status" class="muted"></span>
+            </div>
+            <p class="hint" style="margin:8px 0 0">Os corretores parceiros só fazem consultas pontuais e não veem sua carteira; este limite impede que tentem varrer a base para descobrir seus exclusivos.</p>
+          </section>
+
+          <section class="painel-sec">
+            <h3><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> O que você compartilha com a rede</h3>
+            <div id="imob-privacidade" class="privacidade"></div>
+          </section>
+        </div>
+
+        <footer>
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          Protótipo de hackathon · O comprador nunca mais marca visita para um imóvel já vendido.
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/app.js"></script>
+</body>
+</html>

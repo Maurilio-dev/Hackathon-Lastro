@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync">
+  <Header>
+    <Provider>Gama Negócios</Provider>
+    <Email>contato@gama-negocios.com.br</Email>
+  </Header>
+  <Listings>
+    <Listing>
+      <ListingID>GAM-77</ListingID>
+      <Title>Solar das Flores - R. das Acacias</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-04-15</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Jardim Paulista, 92 m2, 3 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">489000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">3200</Iptu>
+        <PropertyAdministrationFee currency="BRL">850</PropertyAdministrationFee>
+        <LivingArea unit="square metres">92</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>5</UnitFloor>
+        <YearBuilt>2012</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardim Paulista</Neighborhood>
+        <Address>R. das Acacias</Address>
+        <StreetNumber>120</StreetNumber>
+        <Complement>ap 52</Complement>
+        <PostalCode>01410-001</PostalCode>
+        <Latitude>-23.56098</Latitude>
+        <Longitude>-46.67008</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Gama Negócios</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-77/ph_a17.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-77/ph_e55.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-77/ph_f31.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>GAM-90</ListingID>
+      <Title>Edifício Augusta Lofts - Av. Augusta</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>VENDIDO</Status>
+      <UpdatedAt>2026-06-12</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Studio</PropertyType>
+        <Description>Studio em Consolação, 31 m2, 1 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">318000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">1400</Iptu>
+        <PropertyAdministrationFee currency="BRL">480</PropertyAdministrationFee>
+        <LivingArea unit="square metres">31</LivingArea>
+        <Bedrooms>1</Bedrooms>
+        <Bathrooms>1</Bathrooms>
+        <Suites>0</Suites>
+        <Garage>0</Garage>
+        <UnitFloor>1</UnitFloor>
+        <YearBuilt>2019</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>SP</City>
+        <Neighborhood>Consolação</Neighborhood>
+        <Address>Av. Augusta</Address>
+        <StreetNumber>900</StreetNumber>
+        <Complement>12</Complement>
+        <PostalCode>01304-001</PostalCode>
+        <Latitude>-23.55398</Latitude>
+        <Longitude>-46.66205</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Gama Negócios</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-90/ph_k01.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-90/ph_l02.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>GAM-101</ListingID>
+      <Title>Ed. Haddock Lobo - R. Haddock Lobo</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-05-22</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Cerqueira César, 80 m2, 2 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">705000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">4300</Iptu>
+        <PropertyAdministrationFee currency="BRL">900</PropertyAdministrationFee>
+        <LivingArea unit="square metres">80</LivingArea>
+        <Bedrooms>2</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>2</UnitFloor>
+        <YearBuilt>2015</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Cerqueira César</Neighborhood>
+        <Address>R. Haddock Lobo</Address>
+        <StreetNumber>50</StreetNumber>
+        <Complement>apto 22</Complement>
+        <PostalCode>01414-000</PostalCode>
+        <Latitude>-23.56006</Latitude>
+        <Longitude>-46.66492</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Gama Negócios</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-101/ph_m11.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-101/ph_z99.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>GAM-55</ListingID>
+      <Title>Paulista Prime - Av. Paulista</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-13</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Bela Vista, 65 m2, 2 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">880000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">5200</Iptu>
+        <PropertyAdministrationFee currency="BRL">1100</PropertyAdministrationFee>
+        <LivingArea unit="square metres">65</LivingArea>
+        <Bedrooms>2</Bedrooms>
+        <Bathrooms>1</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>14</UnitFloor>
+        <YearBuilt>2016</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Bela Vista</Neighborhood>
+        <Address>Av. Paulista</Address>
+        <StreetNumber>2000</StreetNumber>
+        <Complement>apto 141</Complement>
+        <PostalCode>01310-100</PostalCode>
+        <Latitude>-23.56501</Latitude>
+        <Longitude>-46.65802</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Gama Negócios</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-55/ph_o33.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/GAM-55/ph_p44.jpg</Item>
+      </Media>
+    </Listing>
+  </Listings>
+</ListingDataFeed>

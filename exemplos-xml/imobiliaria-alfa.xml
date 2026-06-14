@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync">
+  <Header>
+    <Provider>Imobiliária Alfa</Provider>
+    <Email>contato@imobiliaria-alfa.com.br</Email>
+  </Header>
+  <Listings>
+    <Listing>
+      <ListingID>ALF-1001</ListingID>
+      <Title>Edifício Solar das Flores - Rua das Acácias</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>VENDIDO</Status>
+      <UpdatedAt>2026-06-10</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Jardins, 92 m2, 3 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">480000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">3200</Iptu>
+        <PropertyAdministrationFee currency="BRL">850</PropertyAdministrationFee>
+        <LivingArea unit="square metres">92</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>5</UnitFloor>
+        <YearBuilt>2012</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardins</Neighborhood>
+        <Address>Rua das Acácias</Address>
+        <StreetNumber>120</StreetNumber>
+        <Complement>apto 52</Complement>
+        <PostalCode>01410-001</PostalCode>
+        <Latitude>-23.56102</Latitude>
+        <Longitude>-46.67001</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Imobiliária Alfa</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1001/ph_a17.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1001/ph_c02.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1001/ph_e55.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1001/ph_f31.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>ALF-1042</ListingID>
+      <Title>Casa - Rua Ipê Amarelo</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-09</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Home</PropertyType>
+        <Description>Casa em Itaim, 180 m2, 4 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">1250000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">9800</Iptu>
+        <PropertyAdministrationFee currency="BRL">0</PropertyAdministrationFee>
+        <LivingArea unit="square metres">180</LivingArea>
+        <Bedrooms>4</Bedrooms>
+        <Bathrooms>3</Bathrooms>
+        <Suites>2</Suites>
+        <Garage>2</Garage>
+        <UnitFloor>0</UnitFloor>
+        <YearBuilt>2008</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Itaim</Neighborhood>
+        <Address>Rua Ipê Amarelo</Address>
+        <StreetNumber>45</StreetNumber>
+        <Complement></Complement>
+        <PostalCode>04532-060</PostalCode>
+        <Latitude>-23.58604</Latitude>
+        <Longitude>-46.67902</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Imobiliária Alfa</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1042/ph_h10.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1042/ph_i77.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1042/ph_j03.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>ALF-1099</ListingID>
+      <Title>Augusta Lofts - Rua Augusta</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-03-30</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Studio</PropertyType>
+        <Description>Studio em Consolação, 30 m2, 1 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">320000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">1400</Iptu>
+        <PropertyAdministrationFee currency="BRL">480</PropertyAdministrationFee>
+        <LivingArea unit="square metres">30</LivingArea>
+        <Bedrooms>1</Bedrooms>
+        <Bathrooms>1</Bathrooms>
+        <Suites>0</Suites>
+        <Garage>0</Garage>
+        <UnitFloor>1</UnitFloor>
+        <YearBuilt>2019</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Consolação</Neighborhood>
+        <Address>Rua Augusta</Address>
+        <StreetNumber>900</StreetNumber>
+        <Complement>studio 12</Complement>
+        <PostalCode>01304-001</PostalCode>
+        <Latitude>-23.55401</Latitude>
+        <Longitude>-46.66202</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Imobiliária Alfa</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1099/ph_k01.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1099/ph_l02.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>ALF-1120</ListingID>
+      <Title>Maison Oscar Freire - Rua Oscar Freire</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-05</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Penthouse</PropertyType>
+        <Description>Cobertura em Jardins, 220 m2, 4 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">3200000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">18000</Iptu>
+        <PropertyAdministrationFee currency="BRL">4200</PropertyAdministrationFee>
+        <LivingArea unit="square metres">220</LivingArea>
+        <Bedrooms>4</Bedrooms>
+        <Bathrooms>5</Bathrooms>
+        <Suites>4</Suites>
+        <Garage>3</Garage>
+        <UnitFloor>12</UnitFloor>
+        <YearBuilt>2020</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardins</Neighborhood>
+        <Address>Rua Oscar Freire</Address>
+        <StreetNumber>300</StreetNumber>
+        <Complement>cobertura</Complement>
+        <PostalCode>01426-001</PostalCode>
+        <Latitude>-23.56302</Latitude>
+        <Longitude>-46.67201</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Imobiliária Alfa</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1120/ph_q55.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/ALF-1120/ph_r66.jpg</Item>
+      </Media>
+    </Listing>
+  </Listings>
+</ListingDataFeed>

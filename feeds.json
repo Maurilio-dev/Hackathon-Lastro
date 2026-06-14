@@ -1,0 +1,9 @@
+{
+  "intervaloSegundos": 120,
+  "usarIAautomatico": false,
+  "fontes": [
+    { "nome": "Imobiliária Alfa", "url": "http://localhost:3000/exemplos/imobiliaria-alfa.xml" },
+    { "nome": "Beta Imóveis", "url": "http://localhost:3000/exemplos/beta-imoveis.xml" },
+    { "nome": "Gama Negócios", "url": "http://localhost:3000/exemplos/gama-negocios.xml" }
+  ]
+}

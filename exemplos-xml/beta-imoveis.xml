@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync">
+  <Header>
+    <Provider>Beta Imóveis</Provider>
+    <Email>contato@beta-imoveis.com.br</Email>
+  </Header>
+  <Listings>
+    <Listing>
+      <ListingID>BET-204</ListingID>
+      <Title>Ed. Solar Flores - R. Acácias</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-05-28</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Jardins, 90 m2, 3 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">475000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">3200</Iptu>
+        <PropertyAdministrationFee currency="BRL">850</PropertyAdministrationFee>
+        <LivingArea unit="square metres">90</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>5</UnitFloor>
+        <YearBuilt>2012</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardins</Neighborhood>
+        <Address>R. Acácias</Address>
+        <StreetNumber>120</StreetNumber>
+        <Complement>apt 52</Complement>
+        <PostalCode>01410-001</PostalCode>
+        <Latitude>-23.5611</Latitude>
+        <Longitude>-46.66995</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Beta Imóveis</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-204/ph_a17.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-204/ph_c02.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-204/ph_e55.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>BET-209</ListingID>
+      <Title>Edifício Solar das Flores - Rua das Acácias</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-01</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Jardins, 92 m2, 3 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">495000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">3300</Iptu>
+        <PropertyAdministrationFee currency="BRL">850</PropertyAdministrationFee>
+        <LivingArea unit="square metres">92</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>5</UnitFloor>
+        <YearBuilt>2012</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardins</Neighborhood>
+        <Address>Rua das Acácias</Address>
+        <StreetNumber>120</StreetNumber>
+        <Complement>apto 53</Complement>
+        <PostalCode>01410-001</PostalCode>
+        <Latitude>-23.56104</Latitude>
+        <Longitude>-46.67</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Beta Imóveis</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-209/ph_b20.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-209/ph_d44.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-209/ph_g08.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>BET-251</ListingID>
+      <Title>Casa - R. Ipê Amarelo</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>EM_NEGOCIAÇÃO</Status>
+      <UpdatedAt>2026-06-11</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Home</PropertyType>
+        <Description>Casa em Itaim Bibi, 178 m2, 4 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">1230000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">9600</Iptu>
+        <PropertyAdministrationFee currency="BRL">0</PropertyAdministrationFee>
+        <LivingArea unit="square metres">178</LivingArea>
+        <Bedrooms>4</Bedrooms>
+        <Bathrooms>3</Bathrooms>
+        <Suites>2</Suites>
+        <Garage>2</Garage>
+        <UnitFloor>0</UnitFloor>
+        <YearBuilt>2008</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Itaim Bibi</Neighborhood>
+        <Address>R. Ipê Amarelo</Address>
+        <StreetNumber>45</StreetNumber>
+        <Complement></Complement>
+        <PostalCode>04532-060</PostalCode>
+        <Latitude>-23.5861</Latitude>
+        <Longitude>-46.67896</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Beta Imóveis</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-251/ph_h10.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-251/ph_i77.jpg</Item>
+      </Media>
+    </Listing>
+    <Listing>
+      <ListingID>BET-260</ListingID>
+      <Title>Residencial Haddock - Rua Haddock Lobo</Title>
+      <TransactionType>For Sale</TransactionType>
+      <!-- Status e UpdatedAt não são padrão VRSync: vêm da camada de integração -->
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-05-20</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento em Cerqueira César, 75 m2, 2 dormitorios. Anuncio de exemplo para teste de importacao VRSync.</Description>
+        <ListPrice currency="BRL">690000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">4100</Iptu>
+        <PropertyAdministrationFee currency="BRL">720</PropertyAdministrationFee>
+        <LivingArea unit="square metres">75</LivingArea>
+        <Bedrooms>2</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>8</UnitFloor>
+        <YearBuilt>2015</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Cerqueira César</Neighborhood>
+        <Address>Rua Haddock Lobo</Address>
+        <StreetNumber>50</StreetNumber>
+        <Complement></Complement>
+        <PostalCode>01414-000</PostalCode>
+        <Latitude>-23.56001</Latitude>
+        <Longitude>-46.66498</Longitude>
+      </Location>
+      <ContactInfo>
+        <Name>Beta Imóveis</Name>
+      </ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-260/ph_m11.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/BET-260/ph_n22.jpg</Item>
+      </Media>
+    </Listing>
+  </Listings>
+</ListingDataFeed>

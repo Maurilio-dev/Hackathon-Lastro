@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pitch (completo) — Imóvel Vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --brand-900:#2E1F4D; --brand-800:#49317A; --brand-600:#6845AD; --brand-500:#9664FA; --brand-300:#EAE0FE;
+  --apricot:#FF793E; --mint:#28E4A8; --aqua:#4DCFFC;
+  --font-display:"Red Hat Display",system-ui,sans-serif;
+  --font-text:"Red Hat Text",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --page-bg:radial-gradient(1400px 700px at 75% -15%,#2A1F45 0%,#161022 60%);
+  --panel:#1E1633; --panel2:#2A1F45; --line:#352845;
+  --txt:#F3EEFB; --muted:#B6AAC9;
+  --accent:#9664FA; --green:#28E4A8; --danger:#FF793E; --aqua:#4DCFFC; --purple:#B794FF;
+}
+:root[data-theme="light"]{
+  --page-bg:radial-gradient(1200px 600px at 75% -20%,#EAE0FE 0%,#FAF8FF 55%);
+  --panel:#FFFFFF; --panel2:#F2ECFC; --line:#E6DEF6;
+  --txt:#2E1F4D; --muted:#6B6280;
+  --accent:#6845AD; --green:#12A37D; --danger:#E8602A; --aqua:#1C9BD1; --purple:#6845AD;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-text);background:var(--page-bg);color:var(--txt);overflow:hidden;transition:background .3s ease,color .3s ease}
+.deck{height:100vh;width:100vw;position:relative}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 9vw;animation:fade .35s ease}
+.slide.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+svg.ic{display:inline-block;vertical-align:-0.15em;flex:0 0 auto}
+
+.kicker{color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:clamp(.7rem,1.1vw,.9rem);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+h1,h2,h3,.namebox b{font-family:var(--font-display)}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;letter-spacing:-1.5px;font-weight:900}
+h2{font-size:clamp(1.6rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.8px;margin-bottom:24px;font-weight:900}
+.lead{font-size:clamp(1.05rem,1.9vw,1.5rem);color:var(--muted);margin-top:18px;max-width:60ch}
+.accent{color:var(--accent)} .green{color:var(--green)} .red{color:var(--danger)} .warnc{color:var(--danger)} .pur{color:var(--purple)}
+
+ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:10px}
+li{font-size:clamp(1rem,1.7vw,1.35rem);display:flex;gap:12px;align-items:flex-start;line-height:1.35}
+li .ic{margin-top:.15em} .muted{color:var(--muted)}
+
+.cards{display:grid;gap:16px;margin-top:8px}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(46,31,77,.10)}
+.card .ci{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;background:rgba(150,100,250,.14);color:var(--accent)}
+.card h3{font-size:clamp(1rem,1.7vw,1.3rem);margin-bottom:8px;font-weight:700}
+.card p{color:var(--muted);font-size:clamp(.85rem,1.3vw,1.05rem);line-height:1.4}
+.card.bad{border-color:rgba(255,121,62,.4)} .card.bad .ci{background:rgba(255,121,62,.14);color:var(--danger)}
+.card.good{border-color:rgba(40,228,168,.4)} .card.good .ci{background:rgba(40,228,168,.14);color:var(--green)}
+.card.purp{border-color:rgba(150,100,250,.45)}
+.tagchip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.t-red{background:rgba(255,121,62,.16);color:var(--danger)} .t-blue{background:rgba(77,207,252,.16);color:var(--aqua)}
+.t-green{background:rgba(40,228,168,.16);color:var(--green)} .t-pur{background:rgba(150,100,250,.18);color:var(--purple)}
+
+.flow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:clamp(.9rem,1.5vw,1.2rem)}
+.flow .box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.flow .arr{color:var(--accent);display:grid;place-items:center}
+
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:clamp(.85rem,1.45vw,1.15rem)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:.85em;text-transform:uppercase;letter-spacing:.5px}
+td.lbl{color:var(--muted)} td .v{font-weight:700}
+
+.foot{position:fixed;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:var(--muted);font-size:.8rem;pointer-events:none}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);transition:width .3s ease}
+.notes{position:fixed;bottom:46px;left:24px;right:24px;background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:#EDE7F9;font-size:.95rem;display:none}
+.notes.show{display:block}
+.topctrl{position:fixed;top:14px;right:18px;display:flex;align-items:center;gap:12px;z-index:5}
+.hintbar{color:var(--muted);font-size:.72rem}
+.themebtn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--txt);cursor:pointer}
+.themebtn:hover{border-color:var(--accent)}
+.namebox{display:flex;gap:18px;align-items:center;margin-top:30px}
+.logo{width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,var(--brand-500),var(--aqua));display:grid;place-items:center;color:#fff}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="topctrl">
+  <span class="hintbar">← → navegar · F tela cheia · N notas · T tema</span>
+  <button class="themebtn" id="themeBtn" title="Alternar tema"></button>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 CAPA -->
+  <section class="slide active" data-notes="Apresente-se em 1 frase. Diga a tagline com pausa. Você tem 3-5 min: seja direto.">
+    <div class="kicker">Hackathon · Mercado imobiliário</div>
+    <h1>Imóvel&nbsp;Vivo<span class="accent">.</span></h1>
+    <p class="lead">A base inteligente que mantém a disponibilidade dos imóveis sempre atualizada entre imobiliárias parceiras.</p>
+    <div class="namebox">
+      <div class="logo"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div><b>O comprador nunca mais marca visita<br/>para um imóvel que já foi vendido.</b></div>
+    </div>
+  </section>
+
+  <!-- 2 PROBLEMA -->
+  <section class="slide" data-notes="Conte a dor de forma concreta — todo jurado já viveu isso. O dado de ~metade dos consumidores reforça que é generalizado.">
+    <div class="kicker"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> O problema</div>
+    <h2>A visita furada</h2>
+    <div class="flow">
+      <span class="box">Cliente vê o anúncio</span>
+      <span class="arr"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span class="box">Se interessa e marca visita</span>
+      <span class="arr"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span class="box red">"Ah… esse já foi vendido."</span>
+    </div>
+    <p class="lead">Bases fragmentadas e desatualizadas entre imobiliárias. O imóvel é vendido por uma, mas continua anunciado como disponível por outras.</p>
+    <ul style="margin-top:24px">
+      <li><svg class="ic red" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> <span><b>Quase metade dos consumidores</b> já teve problema com anúncio desatualizado.</span></li>
+      <li><svg class="ic red" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> <span>A imobiliária perde o lead e a credibilidade; o comprador perde tempo.</span></li>
+    </ul>
+  </section>
+
+  <!-- 3 JÁ EXISTE? -->
+  <section class="slide" data-notes="Mostre que você conhece o mercado. Cada solução resolve um pedaço — nenhuma cobre disponibilidade de revenda em tempo real.">
+    <div class="kicker">Já existe algo parecido?</div>
+    <h2>Sim — mas cada um falha numa parte</h2>
+    <div class="cards c3">
+      <div class="card bad"><span class="tagchip t-red">DWV</span><h3>Só lançamentos</h3><p>Disponibilidade em tempo real, mas só de imóveis novos. Ignora revenda/usados.</p></div>
+      <div class="card bad"><span class="tagchip t-red">MLS Brazil</span><h3>Exige confiança total</h3><p>Compartilha a carteira inteira entre concorrentes — barreira cultural enorme.</p></div>
+      <div class="card bad"><span class="tagchip t-red">CRMs</span><h3>Lentos</h3><p>Publicam nos portais via XML, com defasagem de <b>até 24h</b>.</p></div>
+    </div>
+    <p class="lead">Ninguém mantém a <b>disponibilidade de revenda, em tempo real e entre imobiliárias</b>.</p>
+  </section>
+
+  <!-- 4 CAUSA RAIZ -->
+  <section class="slide" data-notes="Esse é o slide que mostra profundidade. O MLS dos EUA é a inspiração; ele já foi tentado 3x no Brasil e fracassou — e NÃO por tecnologia.">
+    <div class="kicker">Por que ninguém resolveu</div>
+    <h2>O MLS dos EUA já foi tentado aqui — <span class="red">3 vezes</span></h2>
+    <ul>
+      <li><svg class="ic muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> <span>SIEX (2001) e Rede Secovi (2005) — não engataram.</span></li>
+      <li><svg class="ic accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg> <span>O problema <b>não é tecnológico</b>. É <b class="warnc">comportamental</b>.</span></li>
+    </ul>
+    <div class="cards c3" style="margin-top:26px">
+      <div class="card"><h3 class="red">Confiança</h3><p>Imobiliárias não querem expor a carteira ao concorrente.</p></div>
+      <div class="card"><h3 class="red">Retorno</h3><p>Quem mantém a base atualizada não ganha nada com isso.</p></div>
+      <div class="card"><h3 class="red">Sem regra</h3><p>Mercado individualista, sem órgão que obrigue a participar.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 SOLUÇÃO -->
+  <section class="slide" data-notes="Deixe MUITO claro: NÃO é mais um portal. É infraestrutura B2B. Apresente as 3 camadas como o coração da solução.">
+    <div class="kicker">Nossa solução</div>
+    <h2>Não é um portal. É o <span class="accent">encanamento</span> entre imobiliárias.</h2>
+    <p class="lead" style="margin-top:0">Uma camada inteligente (B2B) que fica por cima dos CRMs e sincroniza a disponibilidade. Sobre ela, três camadas:</p>
+    <div class="cards c3" style="margin-top:26px">
+      <div class="card good"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .13-5.35 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></div><span class="tagchip t-green">IA</span><h3>Identidade única</h3><p>Reconhece o mesmo imóvel cadastrado em várias imobiliárias e gera <b>1 ID único</b>.</p></div>
+      <div class="card good"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div><span class="tagchip t-green">Tempo real</span><h3>Status sempre vivo</h3><p>Disponível / em negociação / vendido — atualizado e propagado na hora.</p></div>
+      <div class="card good"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="tagchip t-green">Incentivo</span><h3>Confiança embutida</h3><p>Reciprocidade + compartilhar só o sinal mínimo, nunca a carteira.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 COMO FUNCIONA -->
+  <section class="slide" data-notes="Explique o fluxo e martele a privacidade: a imobiliária compartilha o STATUS, nunca o cliente. Isso derruba o medo.">
+    <div class="kicker">Como funciona</div>
+    <h2>Compartilha o <span class="green">status</span>, nunca a carteira</h2>
+    <div class="flow">
+      <span class="box">Imobiliária envia<br/><span class="muted" style="font-size:.85em">hash + status</span></span>
+      <span class="arr"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span class="box">IA agrupa no<br/><span class="muted" style="font-size:.85em">ID único (IMV-xxxx)</span></span>
+      <span class="arr"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span class="box red">Detecta conflito<br/><span class="muted" style="font-size:.85em">vendido × disponível</span></span>
+      <span class="arr"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      <span class="box green">Notifica quem<br/>está desatualizado</span>
+    </div>
+    <ul style="margin-top:30px">
+      <li><svg class="ic green" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Sai de casa só uma <b>impressão digital irreversível</b> (hash) + o status.</span></li>
+      <li><svg class="ic green" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span><b>Nunca</b> o cliente, o proprietário, a comissão ou o preço.</span></li>
+    </ul>
+  </section>
+
+  <!-- 7 DIFERENCIAL -->
+  <section class="slide" data-notes="Este é o slide do diferencial. O MLS-EUA depende de forças externas (lei, comissão, exclusividade). Nós as recriamos via tecnologia.">
+    <div class="kicker">Nosso diferencial vs. MLS</div>
+    <h2>O que a lei faz lá, a <span class="pur">tecnologia</span> faz aqui</h2>
+    <table>
+      <tr><th>Engrenagem do MLS-EUA</th><th>Nossa versão (Brasil)</th></tr>
+      <tr><td class="lbl">Exclusividade (1 imóvel = 1 corretor)</td><td><span class="v green">IA gera o ID único</span> (mesmo efeito, sem exigir exclusividade)</td></tr>
+      <tr><td class="lbl">Divisão de comissão</td><td><span class="v green">Reciprocidade</span> — só consulta quem mantém o seu atualizado</td></tr>
+      <tr><td class="lbl">Regulação / fiscalização</td><td><span class="v green">Regras da própria plataforma</span></td></tr>
+      <tr><td class="lbl">Expor a carteira inteira</td><td><span class="v green">Só o sinal mínimo</span> (hash + status)</td></tr>
+    </table>
+    <p class="lead" style="font-size:1.1rem">A imobiliária <b>não precisa confiar no concorrente</b> — só não perder tempo com imóvel morto.</p>
+  </section>
+
+  <!-- 8 ROADMAP / VISÃO -->
+  <section class="slide" data-notes="Slide de visão: mostra que você pensou além do MVP. Detecção proativa é o diferencial técnico; o dado é o ativo de longo prazo; LGPD é selling point.">
+    <div class="kicker">Para onde isso cresce</div>
+    <h2>Além do MVP</h2>
+    <div class="cards c3">
+      <div class="card purp"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></div><span class="tagchip t-pur">Próximo passo</span><h3>Detecção proativa de venda</h3><p>Um agente infere a venda por sinais externos (anúncio sumiu, preço mudou) e confirma no WhatsApp — <b>mais rápido que o próprio CRM</b>.</p></div>
+      <div class="card purp"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div><span class="tagchip t-pur">Ativo de dados</span><h3>Inteligência de mercado</h3><p>Imóveis "quentes", preço real por região e detecção de anúncios-fantasma — dados que ninguém mais tem.</p></div>
+      <div class="card purp"><div class="ci"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="tagchip t-pur">Conformidade</span><h3>LGPD by design</h3><p>O dado sensível nunca trafega: conformidade por construção vira argumento de venda, não obstáculo.</p></div>
+    </div>
+    <p class="lead" style="font-size:1.05rem">E começamos <b>hiperlocal</b> — entregando valor já com uma imobiliária (limpando a própria carteira) antes da rede existir.</p>
+  </section>
+
+  <!-- 9 DEMO + FECHAMENTO -->
+  <section class="slide" data-notes="Aqui você abre o protótipo ao vivo (localhost:3000) ou mostra os 3 destaques. Feche com a tagline e o pedido.">
+    <div class="kicker">Protótipo funcional · IA (Claude) rodando</div>
+    <h2>Já funciona — veja ao vivo</h2>
+    <div class="cards c3">
+      <div class="card"><div class="ci" style="background:rgba(255,121,62,.14);color:var(--danger)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><span class="tagchip t-red">Conflito</span><h3>Vendido × Disponível</h3><p>Apto vendido por uma imobiliária, ainda anunciado por duas → alerta automático.</p></div>
+      <div class="card"><div class="ci" style="background:rgba(77,207,252,.14);color:var(--aqua)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><span class="tagchip t-blue">Precisão</span><h3>Apto 52 ≠ Apto 53</h3><p>Mesmo prédio, unidades diferentes — a IA não funde por engano.</p></div>
+      <div class="card"><div class="ci" style="background:rgba(40,228,168,.14);color:var(--green)"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></div><span class="tagchip t-green">Match forte</span><h3>Por IPTU + condomínio</h3><p>O feed do Zap não tem matrícula: o mesmo IPTU e condomínio (R$) + fotos identificam o imóvel.</p></div>
+    </div>
+    <div class="namebox">
+      <div class="logo"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+      <div><b style="font-size:1.3rem">Imóvel Vivo</b><br/><span class="muted">O comprador nunca mais marca visita para um imóvel já vendido.</span></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes" id="notes"></div>
+<div class="foot"><span>Imóvel Vivo</span><span id="count">1 / 9</span></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const bar=document.getElementById('bar'),count=document.getElementById('count'),notes=document.getElementById('notes');
+let notesOn=false;
+const ICON={
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+};
+function svg(n){return '<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[n]+'</svg>';}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  count.textContent=(i+1)+' / '+slides.length;
+  notes.textContent=slides[i].dataset.notes||'';
+}
+function fs(){ if(!document.fullscreenElement)document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+function setTema(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('themeBtn').innerHTML=svg(t==='dark'?'sun':'moon'); try{localStorage.setItem('temaPitch',t)}catch(e){} }
+function toggleTema(){ setTema(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'); }
+document.getElementById('themeBtn').addEventListener('click',toggleTema);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){show(i+1);e.preventDefault();}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1);}
+  else if(e.key==='Home'){show(0);}
+  else if(e.key==='End'){show(slides.length-1);}
+  else if(e.key.toLowerCase()==='f'){fs();}
+  else if(e.key.toLowerCase()==='n'){notesOn=!notesOn;notes.classList.toggle('show',notesOn);}
+  else if(e.key.toLowerCase()==='t'){toggleTema();}
+});
+document.getElementById('deck').addEventListener('click',e=>{ if(e.clientX>window.innerWidth*0.35)show(i+1); else show(i-1); });
+let tema='dark'; try{tema=localStorage.getItem('temaPitch')||'dark'}catch(e){}
+setTema(tema); show(0);
+</script>
+</body>
+</html>

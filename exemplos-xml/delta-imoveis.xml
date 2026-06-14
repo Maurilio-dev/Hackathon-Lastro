@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListingDataFeed xmlns="http://www.vivareal.com/schemas/1.0/VRSync">
+  <Header>
+    <Provider>Delta Imóveis</Provider>
+    <Email>contato@delta-imoveis.com.br</Email>
+  </Header>
+  <Listings>
+    <!-- Mesmo imóvel da Rua das Acácias 120 apto 52 (já anunciado por Alfa/Beta/Gama) -->
+    <Listing>
+      <ListingID>DLT-1</ListingID>
+      <Title>Apartamento 3 dorm - Jardins</Title>
+      <TransactionType>For Sale</TransactionType>
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-13</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento de 91 m2 nos Jardins, 3 dormitorios. Anuncio de exemplo Delta para testar o onboarding por URL.</Description>
+        <ListPrice currency="BRL">478000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">3200</Iptu>
+        <PropertyAdministrationFee currency="BRL">850</PropertyAdministrationFee>
+        <LivingArea unit="square metres">91</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>2</Bathrooms>
+        <Suites>1</Suites>
+        <Garage>1</Garage>
+        <UnitFloor>5</UnitFloor>
+        <YearBuilt>2012</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardins</Neighborhood>
+        <Address>Rua das Acácias</Address>
+        <StreetNumber>120</StreetNumber>
+        <Complement>apto 52</Complement>
+        <PostalCode>01410-001</PostalCode>
+        <Latitude>-23.56106</Latitude>
+        <Longitude>-46.66999</Longitude>
+      </Location>
+      <ContactInfo><Name>Delta Imóveis</Name></ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/DLT-1/ph_a17.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/DLT-1/ph_e55.jpg</Item>
+      </Media>
+    </Listing>
+
+    <!-- Imóvel exclusivo da Delta (novo na rede) -->
+    <Listing>
+      <ListingID>DLT-2</ListingID>
+      <Title>Apartamento alto padrão - Jardim Paulista</Title>
+      <TransactionType>For Sale</TransactionType>
+      <Status>DISPONÍVEL</Status>
+      <UpdatedAt>2026-06-12</UpdatedAt>
+      <Details>
+        <PropertyType>Residential / Apartment</PropertyType>
+        <Description>Apartamento de 110 m2 no Jardim Paulista, 3 dormitorios sendo 2 suites. Anuncio exclusivo Delta.</Description>
+        <ListPrice currency="BRL">990000</ListPrice>
+        <Iptu currency="BRL" period="Yearly">4200</Iptu>
+        <PropertyAdministrationFee currency="BRL">1100</PropertyAdministrationFee>
+        <LivingArea unit="square metres">110</LivingArea>
+        <Bedrooms>3</Bedrooms>
+        <Bathrooms>3</Bathrooms>
+        <Suites>2</Suites>
+        <Garage>2</Garage>
+        <UnitFloor>9</UnitFloor>
+        <YearBuilt>2018</YearBuilt>
+      </Details>
+      <Location displayAddress="All">
+        <Country abbreviation="BR">Brasil</Country>
+        <State abbreviation="SP">São Paulo</State>
+        <City>São Paulo</City>
+        <Neighborhood>Jardim Paulista</Neighborhood>
+        <Address>Rua Pamplona</Address>
+        <StreetNumber>700</StreetNumber>
+        <Complement>apto 92</Complement>
+        <PostalCode>01405-030</PostalCode>
+        <Latitude>-23.5688</Latitude>
+        <Longitude>-46.6595</Longitude>
+      </Location>
+      <ContactInfo><Name>Delta Imóveis</Name></ContactInfo>
+      <Media>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/DLT-2/ph_dl1.jpg</Item>
+        <Item medium="image" caption="Foto">https://cdn.exemplo.com/DLT-2/ph_dl2.jpg</Item>
+      </Media>
+    </Listing>
+  </Listings>
+</ListingDataFeed>

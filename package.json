@@ -1,0 +1,16 @@
+{
+  "name": "base-imoveis-compartilhada",
+  "version": "0.1.0",
+  "description": "Protótipo: base inteligente de disponibilidade de imóveis compartilhada entre imobiliárias (hackathon Lastro)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.69.0",
+    "fast-xml-parser": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
